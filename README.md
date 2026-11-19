@@ -70,10 +70,10 @@ Kod przeszedł kontrolę składni, ale nie był jeszcze testowany w przeglądarc
 | Poziom | Od punktów | Motyw |
 |---|---|---|
 | 1 | 0 | Dzień – niebieskie niebo, zielone rury |
-| 2 | 200 | Zachód słońca – pomarańczowe niebo, piaskowa ziemia, miedziane rury |
-| 3 | 500 | Noc – gwiazdy, księżyc, turkusowe rury |
-| 4 | 800 | Kosmos – fioletowa mgławica, planeta, neonowe rury |
-| 5 | 1100 | Koniec gry – sekretne zakończenie (wcześniej było przy 200 pkt) |
+| 2 | 50 | Zachód słońca – pomarańczowe niebo, piaskowa ziemia, miedziane rury |
+| 3 | 150 | Noc – gwiazdy, księżyc, turkusowe rury |
+| 4 | 300 | Kosmos – fioletowa mgławica, planeta, neonowe rury |
+| 5 | 500 | Piekło – lawa i boss-orzeł; zakończenie gry przy 700 pkt |
 
 Przy wejściu na nowy poziom pojawia się baner „POZIOM N – nazwa” (przetłumaczony na 5 języków), a grafika zmienia się od razu. Po zakończeniu biegu menu wraca do motywu poziomu 1.
 
@@ -104,10 +104,10 @@ Dodano 11 nowych: Lime (130 pkt), Teal (150), **Shadow – czarna kulka (167)**,
 
 ## Wersja 5 – poziom 5, boss i prawdziwe zakończenie
 
-- **Poziom 5 „Piekło” (od 1100 pkt):** czerwono-czarne niebo, kamienne rury z lawą i lawowa ziemia.
+- **Poziom 5 „Piekło” (od 500 pkt):** czerwono-czarne niebo, kamienne rury z lawą i lawowa ziemia.
 - **Boss – wielki orzeł 🦅:** pojawia się co kilka sekund. Najpierw miga ostrzeżenie ⚠ na wysokości, z której nadleci, potem orzeł przelatuje przez ekran. Tarcza pochłania jedno uderzenie, a autopilot orła ignoruje.
-- **Prawdziwe zakończenie przy 1400 pkt** (koniec poziomu 5). Dawny żart „Czekaj na aktualizacje...” zastąpiły gratulacje, przetłumaczone na 5 języków.
-- **Nagroda:** skórka **Phoenix** (26. skórka, odblokowana przy 1400 punktach łącznie, czyli automatycznie po ukończeniu gry).
+- **Prawdziwe zakończenie przy 700 pkt** (koniec poziomu 5). Dawny żart „Czekaj na aktualizacje...” zastąpiły gratulacje, przetłumaczone na 5 języków.
+- **Nagroda:** skórka **Phoenix** (26. skórka, odblokowywana po ukończeniu gry).
 - Menu admina: przycisk „Jump to next level / ending” przeskakuje też do poziomu 5 i do zakończenia.
 
 ## Licencja
@@ -124,3 +124,11 @@ Ten projekt jest udostępniany na licencji **MIT**. Pełny tekst jest w pliku `L
 - **Dopasowanie do urządzenia:** gra sprawdza pamięć, rdzenie, wersję systemu i ustawienie ograniczenia ruchu, wybiera jakość grafiki (wysoka, średnia, niska), a w trakcie gry mierzy FPS i w razie potrzeby obniża jakość. Na małych ekranach (np. iPhone 4s) szczeliny w rurach są odpowiednio mniejsze. Dodano zapasowe style dla starszych przeglądarek.
 - **Ciemne skórki** (Black, Shadow, Navy) mają cienki jasny obrys, żeby były widoczne na ciemnych poziomach.
 - Gra nazywa się teraz **Inferno Ball**.
+
+## Wersja 7 – tempo gry, szybszy start, nagroda za ukończenie
+
+- **+1 punkt za każdą przeleconą rurę** (oprócz punktów za monety). Progi poziomów to teraz **50 / 150 / 300 / 500**, a zakończenie gry jest przy **700 punktach**. Trudność (szerokość szczelin i prędkość rur) rośnie wolniej w stosunku do punktów, więc tempo wzrostu trudności w czasie jest podobne jak wcześniej. Progi skórek zostały bez zmian, żeby nikt nie stracił odblokowanych skórek.
+- **Szybszy start:** logo trwa 1,4 s, a ekran wykrywania urządzenia pojawia się tylko przy pierwszym uruchomieniu (kolejne starty: ok. 1,5 s do menu).
+- **Menu admina jest ukryte:** otwiera się tylko, gdy do adresu gry dopiszesz `?admin=1` (w aplikacji na Windows: uruchom ją ze zmienną środowiskową `INFERNO_ADMIN=1`).
+- **Phoenix to nagroda za ukończenie gry.** Do tego czasu w sklepie widać „Ukończ grę”. Kto miał Phoenixa już wcześniej (suma ≥ 1400 pkt), zachowuje go.
+- **Wskazówka dla nowego gracza:** przy pierwszym biegu pojawia się krótki napis, jak machać skrzydłami (spacja/kliknięcie, dotyk albo A). Znika po pierwszym machnięciu i nie wraca.

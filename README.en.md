@@ -70,10 +70,10 @@ The code passed a syntax check but hasn't been tested in a browser yet. It's wor
 | Level | From points | Theme |
 |---|---|---|
 | 1 | 0 | Day – blue sky, green pipes |
-| 2 | 200 | Sunset – orange sky, sandy ground, copper pipes |
-| 3 | 500 | Night – stars, moon, teal pipes |
-| 4 | 800 | Cosmos – purple nebula, planet, neon pipes |
-| 5 | 1100 | The end – the secret ending (it used to trigger at 200 points) |
+| 2 | 50 | Sunset – orange sky, sandy ground, copper pipes |
+| 3 | 150 | Night – stars, moon, teal pipes |
+| 4 | 300 | Cosmos – purple nebula, planet, neon pipes |
+| 5 | 500 | Inferno – lava and the eagle boss; the game ends at 700 pts |
 
 When you reach a new level, a "LEVEL N – name" banner appears (translated into all 5 languages) and the graphics change right away. After a run ends, the menu goes back to the level 1 theme.
 
@@ -104,10 +104,10 @@ When you reach a new level, a "LEVEL N – name" banner appears (translated into
 
 ## Version 5 – level 5, boss and the real ending
 
-- **Level 5 "Inferno" (from 1100 pts):** red-black sky, stone pipes with lava and a lava floor.
+- **Level 5 "Inferno" (from 500 pts):** red-black sky, stone pipes with lava and a lava floor.
 - **Boss – the giant eagle 🦅:** appears every few seconds. First a ⚠ warning blinks at the height it will fly in from, then the eagle sweeps across the screen. The shield absorbs one hit, and autopilot ignores the eagle.
-- **The real ending at 1400 pts** (the end of level 5). The old "Wait for updates..." joke was replaced with a congratulations message, translated into 5 languages.
-- **Reward:** the **Phoenix** skin (skin number 26, unlocked at 1400 total points, so automatically after finishing the game).
+- **The real ending at 700 pts** (the end of level 5). The old "Wait for updates..." joke was replaced with a congratulations message, translated into 5 languages.
+- **Reward:** the **Phoenix** skin (skin number 26, unlocked by finishing the game).
 - Admin menu: the "Jump to next level / ending" button also jumps to level 5 and to the ending.
 
 ## License
@@ -124,3 +124,11 @@ This project is released under the **MIT License**. The full text is in `LICENSE
 - **Device adaptation:** the game checks memory, CPU cores, OS version and the reduced-motion setting, picks a graphics quality (high, medium, low), and measures FPS while playing, lowering the quality if needed. On small screens (e.g. iPhone 4s) the pipe gaps are scaled down accordingly. Fallback styles were added for older browsers.
 - **Dark skins** (Black, Shadow, Navy) get a thin light outline so they stay visible on the dark levels.
 - The game is now called **Inferno Ball**.
+
+## Version 7 – pacing, faster start, a reward for finishing
+
+- **+1 point for every pipe passed** (on top of coin points). Level thresholds are now **50 / 150 / 300 / 500**, and the game ends at **700 points**. Difficulty (gap width and pipe speed) now ramps more slowly per point, so it grows over time at about the same pace as before. Skin thresholds are unchanged so nobody loses unlocked skins.
+- **Faster start:** the logo lasts 1.4 s and the device-detection screen only shows on the very first launch (later launches reach the menu in about 1.5 s).
+- **The admin menu is hidden:** it only opens when you add `?admin=1` to the game's address (in the Windows app: start it with the environment variable `INFERNO_ADMIN=1`).
+- **Phoenix is the reward for finishing the game.** Until then the shop shows "Finish the game". Anyone who already had Phoenix before (total ≥ 1400 pts) keeps it.
+- **First-run hint:** on the first run a short message explains how to flap (Space/click, touch or A). It disappears after the first flap and never returns.
