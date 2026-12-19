@@ -1,8 +1,8 @@
 **Language:** [Polski](README.md) · English · [中文](README.zh.md)
 
-# Flappy Ball – update
+# Inferno Ball – update
 
-A browser game in a single file: `flapy.html`. Just open the file in a browser, nothing to install.
+A browser game in a single file: `inferno.html`. Just open the file in a browser, nothing to install.
 
 ## What's new
 
@@ -13,7 +13,7 @@ Polish, English, Russian, Chinese and Japanese.
 - On first launch the game picks your browser's language, or English if that isn't supported.
 - Your language choice is remembered.
 - Translated: menu, difficulty levels and their descriptions, skin shop (including skin names), game over screen, pause, the data-storage notice and the secret ending text.
-- Controller/gamepad messages and the admin panel are still English only.
+- Only the gamepad connection messages, gamepad control tips and the admin panel remain English-only.
 
 ### ⏸️ Pause
 - Press **Esc** or **P**, tap the **⏸** button in the top-left corner, or switch browser tabs.
@@ -40,7 +40,7 @@ Shown on the game over screen when you beat your best score.
 
 Data is stored in the browser's `localStorage`:
 
-`flappyBestScore`, `flappyTotalScore`, `flappySkin`, `flappyDifficulty`, `flappyCookieConsent`, `flappyMuted`, `flappyLang`
+`flappyBest_easy`, `flappyBest_normal`, `flappyBest_hard`, `flappyTotalScore`, `flappySkin`, `flappyDifficulty`, `flappyCookieConsent`, `flappyMuted`, `flappyLang`
 
 They can be cleared with "Reset saved progress" in the admin menu (triple-click in the menu or a four-finger tap).
 
@@ -55,12 +55,12 @@ The code passed a syntax check but hasn't been tested in a browser yet. It's wor
 - [ ] The "NEW BEST!" banner
 - [ ] Score and skin saved after refreshing the page
 - [ ] Fast clicking during a run (the admin menu should not open)
+- [ ] A separate best score for each difficulty (change it in the menu and play)
+- [ ] Rotating the phone or resizing the window during a run
 
 ## Known gaps and plans
 
-- A countdown before the start and power-up icons on screen (HUD)
-- New power-ups: magnet, slow motion, score multiplier
-- Translating the controller/gamepad messages
+- Translating the gamepad connection messages and control tips
 - The "Exit" button still doesn't close the tab (browsers block `window.close()`)
 
 ## Version 2 – levels and new skins
@@ -112,7 +112,7 @@ When you reach a new level, a "LEVEL N – name" banner appears (translated into
 
 ## License
 
-This project is released under the **MIT License**. The full text is in `LICENSE.md`, and a notice is at the top of `flapy.html`. You are free to use, copy, modify and distribute the game, including commercially, as long as you keep the copyright notice and the license text. The game comes with no warranty of any kind.
+This project is released under the **MIT License**. The full text is in `LICENSE.md`, and a notice is at the top of `inferno.html`. You are free to use, copy, modify and distribute the game, including commercially, as long as you keep the copyright notice and the license text. The game comes with no warranty of any kind.
 
 ## Version 6 – eagles by difficulty, autopilot, performance
 
@@ -132,3 +132,12 @@ This project is released under the **MIT License**. The full text is in `LICENSE
 - **The admin menu is hidden:** it only opens when you add `?admin=1` to the game's address (in the Windows app: start it with the environment variable `INFERNO_ADMIN=1`).
 - **Phoenix is the reward for finishing the game.** Until then the shop shows "Finish the game". Anyone who already had Phoenix before (total ≥ 1400 pts) keeps it.
 - **First-run hint:** on the first run a short message explains how to flap (Space/click, touch or A). It disappears after the first flap and never returns.
+
+## Version 8 – translations, per-difficulty records, fixes
+
+- **More translations:** the device-detection screen, the gamepad onboarding guide and the "controller lost" screen in the ending are now in 5 languages.
+- **A separate best score for each difficulty** (easy / normal / hard). The old single record is assigned to the difficulty that was selected the last time you played. New save keys: `flappyBest_easy`, `flappyBest_normal`, `flappyBest_hard`.
+- **Window resize and phone rotation:** the bird's position is corrected, so it no longer ends up outside the playfield.
+- **Points are saved as you earn them and always add up:** every point goes into the saved total (which unlocks skins) right away, whether the run ends in a crash, by quitting to the menu from pause, by closing the tab, or by finishing the game. Before, points from a run abandoned via the menu were lost. The "NEW BEST!" banner works as before.
+- **Saved points are visible during play:** under the run score there is a "Total points" indicator (old points plus the current run) that grows as you play.
+- **Documentation:** file and game names were unified (`inferno.html`, Inferno Ball). In README.html the links between languages were fixed and the duplicated license section was removed.

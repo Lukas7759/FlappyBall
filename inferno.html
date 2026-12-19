@@ -53,7 +53,7 @@
 
     /* ---------- Power-up HUD, countdown, slow-motion tint ---------- */
     #autopilot-hud { display: none !important; }
-    #powerup-hud { position: absolute; top: 64px; right: 16px; z-index: 100; display: flex; flex-direction: column; align-items: flex-end; }
+    #powerup-hud { position: absolute; top: 76px; right: 16px; z-index: 100; display: flex; flex-direction: column; align-items: flex-end; }
     .pu-chip > span { margin-right: 6px; }
     .pu-chip { display: none; align-items: center; margin-bottom: 6px; background: rgba(0,0,0,0.45); border: 2px solid var(--pc); border-radius: 8px; padding: 4px 8px; color: #fff; font-size: 14px; }
     .pu-chip b { display: block; width: 46px; height: 6px; background: rgba(255,255,255,0.25); border-radius: 3px; overflow: hidden; }
@@ -386,6 +386,17 @@
         text-shadow: 2px 2px #000, 0 0 12px rgba(255,215,0,0.5);
         z-index: 100;
         transition: transform 0.15s ease;
+    }
+    #score-total {
+        position: absolute;
+        top: 52px;
+        right: 20px;
+        font-size: 10px;
+        color: #fff;
+        text-shadow: 2px 2px #000;
+        z-index: 100;
+        opacity: 0.9;
+        pointer-events: none;
     }
     #score.pop { animation: scorePop 0.28s ease-out; }
     @keyframes scorePop {
@@ -889,6 +900,7 @@
         #gamepad-hint { font-size: 7px !important; }
         #gamepad-indicator { font-size: 8px; }
         #score { font-size: 18px; }
+        #score-total { font-size: 8px; top: 44px; }
 
         #cookie-consent p { font-size: 9px; max-width: 90vw; }
         #cookie-consent h2 { font-size: 13px !important; }
@@ -995,6 +1007,7 @@
 
     <div id="game-container">
         <div id="score">0</div>
+        <div id="score-total"></div>
         <button id="pause-btn" onclick="togglePause()" style="position:absolute;top:12px;left:12px;z-index:30;font-size:18px;padding:6px 10px;border:3px solid #000;border-radius:6px;background:#ffd700;cursor:pointer;">⏸</button>
         <div id="pause-overlay" style="display:none;position:absolute;top:0;right:0;bottom:0;left:0;z-index:40;background:rgba(0,0,0,.55);color:#fff;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:20px;">
             <p data-i18n="paused" style="margin-bottom:20px;"></p>
@@ -1039,14 +1052,14 @@
             <div id="controller-guide-controls"></div>
             <p id="controller-guide-tip"></p>
             <p id="controller-guide-id"></p>
-            <button class="menu-button" onclick="closeControllerGuide()">Got it!</button>
+            <button class="menu-button" data-i18n="g_ok" onclick="closeControllerGuide()">Got it!</button>
         </div>
     </div>
 
     <script>
         // ---------- Cookie helpers ----------
         // ---------- Storage (localStorage, with old-cookie fallback) ----------
-        const SAVE_KEYS = ['flappyBestScore', 'flappyTotalScore', 'flappySkin', 'flappyDifficulty', 'flappyCookieConsent', 'flappyMuted', 'flappyLang', 'flappySaveVersion', 'flappyBootSeen', 'flappyEnding', 'flappyTutorialDone'];
+        const SAVE_KEYS = ['flappyBestScore', 'flappyTotalScore', 'flappySkin', 'flappyDifficulty', 'flappyCookieConsent', 'flappyMuted', 'flappyLang', 'flappySaveVersion', 'flappyBootSeen', 'flappyEnding', 'flappyTutorialDone', 'flappyBest_easy', 'flappyBest_normal', 'flappyBest_hard'];
         function setCookie(name, value, days) {
             // Saved in BOTH localStorage and a long-lived cookie (browsers cap cookies at ~400 days;
             // every save renews it). Either copy alone is enough to restore progress.
@@ -1075,8 +1088,15 @@
                 if (raw !== null && !(parseFloat(raw) >= 0)) setCookie(k, '0', 365);
             });
             // v3: Phoenix now needs the ending. Anyone who already had it by points (total >= 1400) keeps it.
-            if (getCookie('flappySaveVersion') !== '3' && parseFloat(getCookie('flappyTotalScore')) >= 1400) setCookie('flappyEnding', 'true', 365);
-            setCookie('flappySaveVersion', '3', 365);
+            if (!['3', '4'].includes(getCookie('flappySaveVersion')) && parseFloat(getCookie('flappyTotalScore')) >= 1400) setCookie('flappyEnding', 'true', 365);
+            // v4: best score is stored per difficulty. The old single record is carried over once,
+            // into the difficulty that was selected when the player last played.
+            const legacyBest = getCookie('flappyBestScore');
+            const lastDiff = ['easy', 'normal', 'hard'].includes(getCookie('flappyDifficulty')) ? getCookie('flappyDifficulty') : 'easy';
+            if (legacyBest !== null && parseFloat(legacyBest) > 0 && getCookie('flappyBest_' + lastDiff) === null) {
+                setCookie('flappyBest_' + lastDiff, legacyBest, 365);
+            }
+            setCookie('flappySaveVersion', '4', 365);
         }
         migrateSave();
 
@@ -1121,7 +1141,29 @@ go=GO!
 flap_pc=Press SPACE or click to flap
 flap_touch=Tap the screen to flap
 flap_pad=Press A (✕) to flap
-finish=Finish the game`,
+finish=Finish the game
+det_wait=Detecting input device...
+det_env=Checking environment...
+det_pad={n} detected
+det_touch=Touchscreen detected
+det_pc=PC: Keyboard & Mouse detected
+env_local=Local file version
+env_sites=Google Sites version
+env_web=Online version
+g_title={n} detected!
+g_flap=Flap / Confirm
+g_back=Back / Shop
+g_nav=Navigate menu
+g_nav_val=D-Pad / Stick
+g_pause=Pause
+g_pause_val=Start
+g_ok=Got it!
+lost_pad_t=CONTROLLER LOST
+lost_pad_s=Signal interrupted...
+lost_touch_t=TOUCHSCREEN: NO SIGNAL
+lost_touch_s=Signal lost...
+lost_kb_t=KEYBOARD LOST
+lost_kb_s=Connection interrupted...`,
 pl: `cookie_title=Informacja o zapisie danych
 cookie_text=Gra zapisuje Twój najlepszy wynik, odblokowane skórki i ustawienia na Twoim urządzeniu – w pamięci lokalnej przeglądarki oraz w pliku cookie ważnym około roku (odnawianym przy każdej grze), aby postęp został zachowany. Nie zbieramy ani nie udostępniamy żadnych danych osobowych. Klikając Akceptuję, wyrażasz na to zgodę.
 accept=Akceptuję
@@ -1161,7 +1203,29 @@ go=START!
 flap_pc=Naciśnij SPACJĘ lub kliknij, żeby machnąć
 flap_touch=Stuknij ekran, żeby machnąć
 flap_pad=Naciśnij A (✕), żeby machnąć
-finish=Ukończ grę`,
+finish=Ukończ grę
+det_wait=Wykrywanie urządzenia wejściowego...
+det_env=Sprawdzanie środowiska...
+det_pad=Wykryto: {n}
+det_touch=Wykryto ekran dotykowy
+det_pc=PC: wykryto klawiaturę i mysz
+env_local=Wersja z pliku lokalnego
+env_sites=Wersja Google Sites
+env_web=Wersja online
+g_title=Wykryto: {n}!
+g_flap=Machnięcie / Zatwierdź
+g_back=Wstecz / Sklep
+g_nav=Nawigacja po menu
+g_nav_val=Krzyżak / Gałka
+g_pause=Pauza
+g_pause_val=Start
+g_ok=Jasne!
+lost_pad_t=UTRACONO KONTROLER
+lost_pad_s=Sygnał przerwany...
+lost_touch_t=EKRAN DOTYKOWY: BRAK SYGNAŁU
+lost_touch_s=Utracono sygnał...
+lost_kb_t=UTRACONO KLAWIATURĘ
+lost_kb_s=Połączenie przerwane...`,
 ru: `cookie_title=Сохранение данных
 cookie_text=Игра сохраняет ваш лучший результат, открытые скины и настройки на вашем устройстве — в локальном хранилище браузера и в файле cookie со сроком около года (продлевается при каждой игре), чтобы прогресс сохранялся. Личные данные не собираются и не передаются. Нажимая «Принять», вы соглашаетесь с этим.
 accept=Принять
@@ -1201,7 +1265,29 @@ go=ПОЕХАЛИ!
 flap_pc=Нажми ПРОБЕЛ или кликни, чтобы взмахнуть
 flap_touch=Коснись экрана, чтобы взмахнуть
 flap_pad=Нажми A (✕), чтобы взмахнуть
-finish=Пройди игру`,
+finish=Пройди игру
+det_wait=Определение устройства ввода...
+det_env=Проверка среды...
+det_pad=Обнаружено: {n}
+det_touch=Обнаружен сенсорный экран
+det_pc=ПК: обнаружены клавиатура и мышь
+env_local=Локальная версия (файл)
+env_sites=Версия Google Sites
+env_web=Онлайн-версия
+g_title=Обнаружено: {n}!
+g_flap=Взмах / Подтвердить
+g_back=Назад / Магазин
+g_nav=Навигация по меню
+g_nav_val=Крестовина / Стик
+g_pause=Пауза
+g_pause_val=Start
+g_ok=Понятно!
+lost_pad_t=КОНТРОЛЛЕР ПОТЕРЯН
+lost_pad_s=Сигнал прерван...
+lost_touch_t=СЕНСОРНЫЙ ЭКРАН: НЕТ СИГНАЛА
+lost_touch_s=Сигнал потерян...
+lost_kb_t=КЛАВИАТУРА ПОТЕРЯНА
+lost_kb_s=Соединение прервано...`,
 zh: `cookie_title=存储提示
 cookie_text=本游戏会将你的最高分、已解锁的皮肤和设置保存在你的设备上——浏览器本地存储中以及一个有效期约一年的 Cookie 中（每次游玩都会续期），以保留你的进度。我们不会收集或分享任何个人数据。点击“接受”即表示你同意。
 accept=接受
@@ -1241,7 +1327,29 @@ go=开始！
 flap_pc=按空格键或点击来拍翅
 flap_touch=点击屏幕来拍翅
 flap_pad=按 A (✕) 键来拍翅
-finish=通关解锁`,
+finish=通关解锁
+det_wait=正在检测输入设备...
+det_env=正在检查运行环境...
+det_pad=已检测到：{n}
+det_touch=已检测到触摸屏
+det_pc=电脑：已检测到键盘和鼠标
+env_local=本地文件版本
+env_sites=Google Sites 版本
+env_web=在线版本
+g_title=已检测到：{n}！
+g_flap=拍翅 / 确认
+g_back=返回 / 商店
+g_nav=菜单导航
+g_nav_val=方向键 / 摇杆
+g_pause=暂停
+g_pause_val=Start
+g_ok=知道了！
+lost_pad_t=手柄已丢失
+lost_pad_s=信号中断……
+lost_touch_t=触摸屏：无信号
+lost_touch_s=信号丢失……
+lost_kb_t=键盘已丢失
+lost_kb_s=连接中断……`,
 ja: `cookie_title=保存に関するお知らせ
 cookie_text=このゲームは、進行状況を保持するため、ベストスコア・解放したスキン・設定をお使いのデバイスに保存します（ブラウザのローカルストレージと、約1年間有効なCookie。プレイするたびに更新されます）。個人情報の収集や共有は行いません。「同意する」を押すと、これに同意したものとみなされます。
 accept=同意する
@@ -1281,7 +1389,29 @@ go=スタート！
 flap_pc=スペースキーかクリックで羽ばたく
 flap_touch=画面をタップして羽ばたく
 flap_pad=A (✕) ボタンで羽ばたく
-finish=クリアで解放`
+finish=クリアで解放
+det_wait=入力デバイスを検出中...
+det_env=実行環境を確認中...
+det_pad=検出：{n}
+det_touch=タッチスクリーンを検出
+det_pc=PC：キーボードとマウスを検出
+env_local=ローカルファイル版
+env_sites=Google Sites版
+env_web=オンライン版
+g_title=検出：{n}！
+g_flap=羽ばたき / 決定
+g_back=戻る / ショップ
+g_nav=メニュー操作
+g_nav_val=十字キー / スティック
+g_pause=一時停止
+g_pause_val=Start
+g_ok=了解！
+lost_pad_t=コントローラー切断
+lost_pad_s=信号が途切れました...
+lost_touch_t=タッチスクリーン：信号なし
+lost_touch_s=信号が失われました...
+lost_kb_t=キーボード切断
+lost_kb_s=接続が途切れました...`
         };
         const I18N_PARSED = {};
         for (const k in I18N) {
@@ -1381,6 +1511,7 @@ finish=クリアで解放`
             paused = false;
             document.getElementById('pause-overlay').style.display = 'none';
             isGameOver = true;
+            bankRun(); // points earned so far still count
             deactivateAutopilot();
             returnToMenu();
         }
@@ -1703,7 +1834,9 @@ finish=クリアで解放`
             { id: 'phoenix', name: 'Phoenix Ball', color: '#ffab00', unlock: 999999, requires: 'ending' }
         ];
 
-        let bestScore = parseFloat(getCookie('flappyBestScore')) || 0;
+        let bestScore = 0; // best single run for the CURRENT difficulty (loaded by loadBest() once difficulty is known)
+        function bestKey(d) { return 'flappyBest_' + d; }
+        function loadBest() { bestScore = parseFloat(getCookie(bestKey(difficulty))) || 0; }
         let totalScore = parseFloat(getCookie('flappyTotalScore')) || 0;
         let currentSkin = getCookie('flappySkin') || 'red';
 
@@ -1744,11 +1877,13 @@ finish=クリアで解放`
         };
         let difficulty = getCookie('flappyDifficulty') || 'easy';
         if (!DIFFICULTIES[difficulty]) difficulty = 'easy';
+        loadBest();
 
         function setDifficulty(d) {
             if (!DIFFICULTIES[d]) return;
             difficulty = d;
             setCookie('flappyDifficulty', d, 365);
+            loadBest();
             updateDifficultyUI();
         }
 
@@ -1876,12 +2011,12 @@ finish=クリアで解放`
 
         function showControllerGuide(labels, rawId) {
             controllerGuideVisible = true;
-            document.getElementById('controller-guide-title').textContent = '🎮 ' + labels.name + ' detected!';
+            document.getElementById('controller-guide-title').textContent = '🎮 ' + tr('g_title').replace('{n}', labels.name);
             document.getElementById('controller-guide-controls').innerHTML = `
-                <div><span>Flap / Confirm</span><b>${labels.a}</b></div>
-                <div><span>Back / Shop</span><b>${labels.b}</b></div>
-                <div><span>Navigate menu</span><b>D-Pad / Stick</b></div>
-                <div><span>Pause</span><b>Start</b></div>
+                <div><span>${tr('g_flap')}</span><b>${labels.a}</b></div>
+                <div><span>${tr('g_back')}</span><b>${labels.b}</b></div>
+                <div><span>${tr('g_nav')}</span><b>${tr('g_nav_val')}</b></div>
+                <div><span>${tr('g_pause')}</span><b>${tr('g_pause_val')}</b></div>
             `;
             document.getElementById('controller-guide-tip').textContent = labels.tip || '';
             document.getElementById('controller-guide-id').textContent = rawId ? ('Detected as: ' + rawId) : '';
@@ -1983,7 +2118,7 @@ finish=クリアで解放`
             }
 
             // KROK 1: urządzenie wejścia (pad / PC - klawiatura+mysz / ekran dotykowy)
-            showSpinner('Detecting input device...');
+            showSpinner(tr('det_wait'));
             setTimeout(() => {
                 const gp = findActiveGamepad();
                 let deviceIcon, deviceTitle;
@@ -1992,31 +2127,31 @@ finish=クリアで解放`
                     const type = detectControllerType(gp);
                     const labels = controllerLabels(type);
                     deviceIcon = '🎮';
-                    deviceTitle = labels.name + ' detected';
+                    deviceTitle = tr('det_pad').replace('{n}', labels.name);
                 } else if (isTouchDevice) {
                     deviceIcon = '📱';
-                    deviceTitle = 'Touchscreen detected';
+                    deviceTitle = tr('det_touch');
                 } else {
                     deviceIcon = '⌨️';
-                    deviceTitle = 'PC: Keyboard & Mouse detected';
+                    deviceTitle = tr('det_pc');
                 }
 
                 showResult(deviceIcon, deviceTitle, 700, () => {
                     // KROK 2: środowisko - wersja lokalna czy Google Sites
-                    showSpinner('Checking environment...');
+                    showSpinner(tr('det_env'));
                     setTimeout(() => {
                         const env = detectEnvironment();
                         let envIcon, envTitle;
 
                         if (env === 'local') {
                             envIcon = '📄';
-                            envTitle = 'Local file version';
+                            envTitle = tr('env_local');
                         } else if (env === 'google-sites') {
                             envIcon = '🌐';
-                            envTitle = 'Google Sites version';
+                            envTitle = tr('env_sites');
                         } else {
                             envIcon = '🌍';
-                            envTitle = 'Online version';
+                            envTitle = tr('env_web');
                         }
 
                         showResult(envIcon, envTitle, 700, () => {
@@ -2839,16 +2974,16 @@ finish=クリアで解放`
 
             if (inputMethod === 'gamepad') {
                 clIcon.textContent = '🎮';
-                clTitle.textContent = 'CONTROLLER LOST';
-                clSubtitle.textContent = 'Signal interrupted...';
+                clTitle.textContent = tr('lost_pad_t');
+                clSubtitle.textContent = tr('lost_pad_s');
             } else if (inputMethod === 'touch') {
                 clIcon.textContent = '📱';
-                clTitle.textContent = 'TOUCHSCREEN: NO SIGNAL';
-                clSubtitle.textContent = 'Signal lost...';
+                clTitle.textContent = tr('lost_touch_t');
+                clSubtitle.textContent = tr('lost_touch_s');
             } else {
                 clIcon.textContent = '⌨️';
-                clTitle.textContent = 'KEYBOARD LOST';
-                clSubtitle.textContent = 'Connection interrupted...';
+                clTitle.textContent = tr('lost_kb_t');
+                clSubtitle.textContent = tr('lost_kb_s');
             }
 
             overlay.style.display = 'block';
@@ -2927,6 +3062,9 @@ finish=クリアで解放`
             wildBird = null;
             wildBirdCooldown = (DIFFICULTIES[difficulty] || DIFFICULTIES.easy).wildBirdMin;
             score = 0;
+            runStartTotal = totalScore;
+            runStartBest = bestScore;
+            runBanked = 0;
             isGameOver = false;
             shieldActive = false;
             if (shieldTimeout) { clearTimeout(shieldTimeout); shieldTimeout = null; }
@@ -2942,17 +3080,30 @@ finish=クリアで解放`
             startCountdown();
         }
 
-        function applyRunScore() {
-            const previousTotal = totalScore;
-            newBest = score > 0 && score > bestScore;
-            totalScore += score;
-            setCookie('flappyTotalScore', totalScore, 365);
+        // ---------- Points are banked continuously ----------
+        // Every point earned in a run is added to the saved total right away (not only at game over),
+        // so it counts no matter how the run ends: crash, quit to menu, closing the tab, win.
+        let runStartTotal = totalScore;  // saved total when this run began (used for "skin unlocked" messages)
+        let runStartBest = bestScore;    // best run before this one (used for the NEW BEST banner)
+        let runBanked = 0;               // points of this run already added to the saved total
 
+        function bankRun() {
+            const delta = score - runBanked;
+            if (delta > 0) {
+                totalScore += delta;
+                runBanked = score;
+                setCookie('flappyTotalScore', totalScore, 365);
+            }
             if (score > bestScore) {
                 bestScore = score;
-                setCookie('flappyBestScore', bestScore, 365);
+                setCookie(bestKey(difficulty), bestScore, 365);
             }
-            return previousTotal;
+        }
+
+        function applyRunScore() {
+            newBest = score > 0 && score > runStartBest;
+            bankRun();
+            return runStartTotal;
         }
 
         function gameOver() {
@@ -2997,6 +3148,9 @@ finish=クリアで解放`
             el.classList.remove('pop');
             void el.offsetWidth;
             el.classList.add('pop');
+            if (currentScreen === 'game' && !isGameOver) bankRun(); // save progress as it is earned
+            // Saved points (previous runs + this run so far), shown only while playing.
+            document.getElementById('score-total').textContent = tr('total') + ': ' + formatScore(totalScore);
             const lv = levelForScore(score);
             if (lv !== currentLevel) setLevel(lv, true);
         }
@@ -3105,6 +3259,8 @@ finish=クリアで解放`
 
         function adminResetProgress() {
             setCookie('flappyBestScore', '0', -1);
+            ['easy', 'normal', 'hard'].forEach(d => setCookie(bestKey(d), '', -1));
+            setCookie('flappySaveVersion', '', -1);
             setCookie('flappyTotalScore', '0', -1);
             setCookie('flappySkin', '', -1);
             setCookie('flappyDifficulty', '', -1);
@@ -3163,6 +3319,16 @@ finish=クリアで解放`
                 e.preventDefault();
                 endSecretEnding();
             }
+        });
+
+        // Keep the bird inside the playfield when the window is resized or the phone is rotated.
+        // (Pipes already on screen keep their size; new pipes are built for the new height.)
+        window.addEventListener('resize', () => {
+            if (!bird || currentScreen !== 'game') return;
+            bird.x = window.innerWidth / 3;
+            bird.y = Math.max(0, Math.min(bird.y, window.innerHeight - 140));
+            bird.element.style.left = bird.x + 'px';
+            bird.element.style.top = bird.y + 'px';
         });
 
         window.onload = () => {

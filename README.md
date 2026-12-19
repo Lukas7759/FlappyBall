@@ -1,8 +1,8 @@
 **Język:** Polski · [English](README.en.md) · [中文](README.zh.md)
 
-# Flappy Ball – aktualizacja
+# Inferno Ball – aktualizacja
 
-Gra przeglądarkowa w jednym pliku: `flapy.html`. Wystarczy otworzyć plik w przeglądarce, nie trzeba nic instalować.
+Gra przeglądarkowa w jednym pliku: `inferno.html`. Wystarczy otworzyć plik w przeglądarce, nie trzeba nic instalować.
 
 ## Co nowego
 
@@ -13,7 +13,7 @@ Polski, angielski, rosyjski, chiński i japoński.
 - Przy pierwszym uruchomieniu gra wybiera język przeglądarki. Jeśli go nie obsługuje, ustawia angielski.
 - Wybór języka jest zapamiętywany.
 - Przetłumaczone: menu, poziomy trudności i ich opisy, sklep ze skórkami (razem z nazwami skórek), ekran końca gry, pauza, komunikat o zapisie danych i tekst sekretnego zakończenia.
-- Komunikaty kontrolera/pada i panel admina nadal są tylko po angielsku.
+- Po angielsku zostały tylko komunikaty o podłączeniu pada, wskazówki sterowania padem i panel admina.
 
 ### ⏸️ Pauza
 - Klawisze **Esc** lub **P**, przycisk **⏸** w lewym górnym rogu albo przełączenie karty przeglądarki.
@@ -40,7 +40,7 @@ Pojawia się na ekranie końca gry, gdy pobijesz swój najlepszy wynik.
 
 Dane są w `localStorage` przeglądarki:
 
-`flappyBestScore`, `flappyTotalScore`, `flappySkin`, `flappyDifficulty`, `flappyCookieConsent`, `flappyMuted`, `flappyLang`
+`flappyBest_easy`, `flappyBest_normal`, `flappyBest_hard`, `flappyTotalScore`, `flappySkin`, `flappyDifficulty`, `flappyCookieConsent`, `flappyMuted`, `flappyLang`
 
 Resetuje je opcja „Reset saved progress” w menu admina (potrójne kliknięcie w menu lub dotknięcie czterema palcami).
 
@@ -55,12 +55,12 @@ Kod przeszedł kontrolę składni, ale nie był jeszcze testowany w przeglądarc
 - [ ] Baner „NOWY REKORD!”
 - [ ] Zapis wyniku i skórki po odświeżeniu strony
 - [ ] Szybkie klikanie w trakcie gry (menu admina nie powinno się otworzyć)
+- [ ] Osobny rekord dla każdego poziomu trudności (zmień poziom w menu i zagraj)
+- [ ] Obrót telefonu lub zmiana rozmiaru okna w trakcie gry
 
 ## Znane braki i plany
 
-- Odliczanie przed startem i ikony power-upów na ekranie (HUD)
-- Nowe power-upy: magnes, spowolnienie, mnożnik punktów
-- Tłumaczenie komunikatów kontrolera/pada
+- Tłumaczenie komunikatów o podłączeniu pada i wskazówek sterowania padem
 - Przycisk „Exit” nadal nie zamyka karty (przeglądarki blokują `window.close()`)
 
 ## Wersja 2 – poziomy i nowe skórki
@@ -112,7 +112,7 @@ Dodano 11 nowych: Lime (130 pkt), Teal (150), **Shadow – czarna kulka (167)**,
 
 ## Licencja
 
-Ten projekt jest udostępniany na licencji **MIT**. Pełny tekst jest w pliku `LICENSE.md`, a informacja na początku `flapy.html`. Możesz swobodnie używać, kopiować, zmieniać i rozpowszechniać grę, także komercyjnie, pod warunkiem zachowania informacji o prawach autorskich i tekstu licencji. Gra jest dostarczana bez jakiejkolwiek gwarancji.
+Ten projekt jest udostępniany na licencji **MIT**. Pełny tekst jest w pliku `LICENSE.md`, a informacja na początku `inferno.html`. Możesz swobodnie używać, kopiować, zmieniać i rozpowszechniać grę, także komercyjnie, pod warunkiem zachowania informacji o prawach autorskich i tekstu licencji. Gra jest dostarczana bez jakiejkolwiek gwarancji.
 
 ## Wersja 6 – orły wg trudności, autopilot, wydajność
 
@@ -132,3 +132,12 @@ Ten projekt jest udostępniany na licencji **MIT**. Pełny tekst jest w pliku `L
 - **Menu admina jest ukryte:** otwiera się tylko, gdy do adresu gry dopiszesz `?admin=1` (w aplikacji na Windows: uruchom ją ze zmienną środowiskową `INFERNO_ADMIN=1`).
 - **Phoenix to nagroda za ukończenie gry.** Do tego czasu w sklepie widać „Ukończ grę”. Kto miał Phoenixa już wcześniej (suma ≥ 1400 pkt), zachowuje go.
 - **Wskazówka dla nowego gracza:** przy pierwszym biegu pojawia się krótki napis, jak machać skrzydłami (spacja/kliknięcie, dotyk albo A). Znika po pierwszym machnięciu i nie wraca.
+
+## Wersja 8 – tłumaczenia, rekordy per trudność, poprawki
+
+- **Więcej tłumaczeń:** ekran wykrywania urządzenia, przewodnik po podłączeniu pada i ekran „utracono kontroler” w zakończeniu są teraz w 5 językach.
+- **Osobny rekord dla każdego poziomu trudności** (łatwy / normalny / trudny). Dotychczasowy rekord zostaje przypisany do poziomu wybranego przy ostatniej grze. Nowe klucze zapisu: `flappyBest_easy`, `flappyBest_normal`, `flappyBest_hard`.
+- **Zmiana rozmiaru okna i obrót telefonu:** pozycja ptaka jest korygowana, więc nie wypada poza planszę.
+- **Punkty zapisują się na bieżąco i zawsze się sumują:** każdy zdobyty punkt trafia od razu do łącznej sumy (która odblokowuje skórki), niezależnie od tego, czy bieg skończył się przegraną, wyjściem do menu z pauzy, zamknięciem karty czy ukończeniem gry. Wcześniej punkty z biegu przerwanego przez wyjście do menu przepadały. Okienko „NOWY REKORD!” działa jak dotąd.
+- **Zapisane punkty widać w trakcie gry:** pod wynikiem biegu jest wskaźnik „Suma punktów” (stare punkty plus bieżący bieg), który rośnie na bieżąco.
+- **Dokumentacja:** nazwy plików i gry ujednolicono (`inferno.html`, Inferno Ball). W README.html naprawiono linki między językami i usunięto zdublowaną sekcję licencji.

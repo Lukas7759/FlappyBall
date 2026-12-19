@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inferno Ball – README in Polish, English and Chinese">
+<title>Inferno Ball – README</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--text:#e8edf7;--muted:#aab6ca;--accent:#70b7ff;--line:#293650}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#172746,var(--bg) 55%);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:1000px;margin:auto;padding:42px 24px 20px}header h1{margin:0;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.04em}header p{color:var(--muted);margin:.4rem 0 0}
+nav{position:sticky;top:0;z-index:5;background:#0b1020eF;border-block:1px solid var(--line);backdrop-filter:blur(12px);display:flex;justify-content:center;gap:10px;padding:12px}
+nav button{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 20px;border-radius:999px;font-weight:700;cursor:pointer}
+nav button[aria-selected=true]{background:var(--accent);color:#081323;border-color:var(--accent)}
+main{max-width:1000px;margin:26px auto 80px;padding:0 24px}.language{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,42px);box-shadow:0 18px 60px #0003}.language.active{display:block}
+h1,h2,h3{line-height:1.25}h1{font-size:2rem}h2{font-size:1.45rem;margin-top:2.2em;padding-bottom:.45em;border-bottom:1px solid var(--line)}h3{font-size:1.12rem;margin-top:1.6em;color:#b8d9ff}
+p,li{color:#d7e0ef}a{color:var(--accent)}strong{color:#fff}code{background:#080e1b;padding:.12em .38em;border-radius:5px;color:#b9d9ff;font-size:.92em}
+table{width:100%;border-collapse:collapse;margin:16px 0;display:block;overflow-x:auto}th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);min-width:100px}th{background:#1b2942;color:#dcecff}tr:nth-child(even){background:#ffffff06}
+ul{padding-left:1.4em}li{margin:.42em 0}.check{padding-left:1.6em;position:relative}.check:before{content:"☐";position:absolute;left:0;color:var(--accent)}
+footer{text-align:center;color:var(--muted);padding:0 20px 36px;font-size:.9rem}
+@media(max-width:600px){header{padding-top:28px}nav{gap:6px}nav button{padding:8px 14px}.language{padding:20px 16px}main{padding:0 12px}}
+</style>
+</head>
+<body>
+<header><h1>Inferno Ball</h1><p>README · Polski / English / 中文</p></header>
+<nav aria-label="Language selection">
+<button type="button" data-lang="pl" aria-selected="true">Polski</button>
+<button type="button" data-lang="en" aria-selected="false">English</button>
+<button type="button" data-lang="zh" aria-selected="false">中文</button>
+</nav>
+<main>
+<section id="pl" class="language active" lang="pl">
+<p><strong>Język:</strong> Polski · <a href="#en" data-goto="en">English</a> · <a href="#zh" data-goto="zh">中文</a></p>
+<h1>Inferno Ball – aktualizacja</h1>
+<p>Gra przeglądarkowa w jednym pliku: <code>inferno.html</code>. Wystarczy otworzyć plik w przeglądarce, nie trzeba nic instalować.</p>
+<h2>Co nowego</h2>
+<h3>🌍 Pięć języków interfejsu</h3>
+<p>Polski, angielski, rosyjski, chiński i japoński.</p>
+<ul><li>Przyciski wyboru języka (<code>PL</code>, <code>EN</code>, <code>RU</code>, <code>中文</code>, <code>日本語</code>) są na górze menu głównego.</li><li>Przy pierwszym uruchomieniu gra wybiera język przeglądarki. Jeśli go nie obsługuje, ustawia angielski.</li><li>Wybór języka jest zapamiętywany.</li><li>Przetłumaczone: menu, poziomy trudności i ich opisy, sklep ze skórkami (razem z nazwami skórek), ekran końca gry, pauza, komunikat o zapisie danych i tekst sekretnego zakończenia.</li><li>Po angielsku zostały tylko komunikaty o podłączeniu pada, wskazówki sterowania padem i panel admina.</li></ul>
+<h3>⏸️ Pauza</h3>
+<ul><li>Klawisze <strong>Esc</strong> lub <strong>P</strong>, przycisk <strong>⏸</strong> w lewym górnym rogu albo przełączenie karty przeglądarki.</li><li>W pauzie zatrzymują się muzyka, ruch rur oraz czasomierze tarczy i autopilota (wcześniej mogły się skończyć w trakcie pauzy).</li><li>Z pauzy można wznowić grę albo wyjść do menu.</li></ul>
+<h3>🏆 Baner „NOWY REKORD!”</h3>
+<p>Pojawia się na ekranie końca gry, gdy pobijesz swój najlepszy wynik.</p>
+<h3>🐛 Poprawki błędów</h3>
+<ul><li><strong>Menu admina nie otwiera się już w trakcie gry.</strong> Wcześniej szybkie klikanie myszą (3 kliknięcia w 0,6 s) mogło je przypadkowo otworzyć.</li><li><strong>Zapis w <code>localStorage</code> zamiast w ciasteczkach.</strong> Chrome nie zapisuje ciasteczek dla plików otwieranych lokalnie (<code>file://</code>), więc postęp mógł się gubić. Stare zapisy z ciasteczek są nadal odczytywane, więc nic nie przepadnie.</li><li>Tekst zgody na zapis danych dopasowano do nowego sposobu zapisu.</li><li>Dodano czcionki zapasowe dla znaków chińskich i japońskich.</li></ul>
+<h2>Sterowanie</h2>
+<table><thead><tr><th>Akcja</th><th>PC</th><th>Telefon</th><th>Pad</th></tr></thead><tbody>
+<tr><td>Machnięcie skrzydłami</td><td>Spacja / klik myszą</td><td>dotyk ekranu</td><td>przycisk A</td></tr>
+<tr><td>Pauza</td><td>Esc / P / przycisk ⏸</td><td>przycisk ⏸</td><td>–</td></tr>
+</tbody></table>
+<h2>Klucze zapisu</h2>
+<p>Dane są w <code>localStorage</code> przeglądarki:</p>
+<p><code>flappyBest_easy</code>, <code>flappyBest_normal</code>, <code>flappyBest_hard</code>, <code>flappyTotalScore</code>, <code>flappySkin</code>, <code>flappyDifficulty</code>, <code>flappyCookieConsent</code>, <code>flappyMuted</code>, <code>flappyLang</code></p>
+<p>Resetuje je opcja „Reset saved progress” w menu admina (potrójne kliknięcie w menu lub dotknięcie czterema palcami).</p>
+<h2>Co sprawdzić po aktualizacji</h2>
+<p>Kod przeszedł kontrolę składni, ale nie był jeszcze testowany w przeglądarce. Warto sprawdzić:</p>
+<p class="check">☐ Każdy z 5 języków w menu, sklepie i na ekranie końca gry</p>
+<p class="check">☐ Pauza: Esc, P, przycisk ⏸ i zmiana karty</p>
+<p class="check">☐ Tarcza i autopilot po wznowieniu z pauzy</p>
+<p class="check">☐ Wyjście do menu z pauzy, a potem nowa gra</p>
+<p class="check">☐ Baner „NOWY REKORD!”</p>
+<p class="check">☐ Zapis wyniku i skórki po odświeżeniu strony</p>
+<p class="check">☐ Szybkie klikanie w trakcie gry (menu admina nie powinno się otworzyć)</p>
+<p class="check">☐ Osobny rekord dla każdego poziomu trudności (zmień poziom w menu i zagraj)</p>
+<p class="check">☐ Obrót telefonu lub zmiana rozmiaru okna w trakcie gry</p>
+<h2>Znane braki i plany</h2>
+<ul><li>Tłumaczenie komunikatów o podłączeniu pada i wskazówek sterowania padem</li><li>Przycisk „Exit” nadal nie zamyka karty (przeglądarki blokują <code>window.close()</code>)</li></ul>
+<h2>Wersja 2 – poziomy i nowe skórki</h2>
+<h3>🎚️ 5 poziomów (liczone z wyniku w jednym biegu)</h3>
+<table><thead><tr><th>Poziom</th><th>Od punktów</th><th>Motyw</th></tr></thead><tbody>
+<tr><td>1</td><td>0</td><td>Dzień – niebieskie niebo, zielone rury</td></tr>
+<tr><td>2</td><td>50</td><td>Zachód słońca – pomarańczowe niebo, piaskowa ziemia, miedziane rury</td></tr>
+<tr><td>3</td><td>150</td><td>Noc – gwiazdy, księżyc, turkusowe rury</td></tr>
+<tr><td>4</td><td>300</td><td>Kosmos – fioletowa mgławica, planeta, neonowe rury</td></tr>
+<tr><td>5</td><td>500</td><td>Piekło – lawa i boss-orzeł; zakończenie gry przy 700 pkt</td></tr>
+</tbody></table>
+<p>Przy wejściu na nowy poziom pojawia się baner „POZIOM N – nazwa” (przetłumaczony na 5 języków), a grafika zmienia się od razu. Po zakończeniu biegu menu wraca do motywu poziomu 1.</p>
+<h3>🎨 Nowe skórki (25 razem)</h3>
+<p>Dodano 11 nowych: Lime (130 pkt), Teal (150), <strong>Shadow – czarna kulka (167)</strong>, Sunset (200), Crimson (250), Navy (300), Mint (400), Lava (500), Bronze (650), Emerald (800) i Galaxy (1100). Skórki odblokowuje suma punktów ze wszystkich biegów.</p>
+<h3>🛠️ Poprawki</h3>
+<ul><li>Brakujący przecinek po skórce Diamond powodował błąd składni, więc dodana skórka nie mogła się załadować. Naprawione.</li><li>Druga skórka miała to samo <code>id: &#x27;black&#x27;</code> co pierwsza, więc wybór jednej zaznaczał obie. Teraz ma osobne <code>id: &#x27;shadow&#x27;</code>.</li><li>Sklep ze skórkami przewija się, gdy skórek jest więcej, niż mieści ekran.</li><li>Menu admina: przycisk „Jump to next level / ending” do szybkiego testowania poziomów.</li></ul>
+<h2>Wersja 3 – power-upy, odliczanie i HUD</h2>
+<ul><li><strong>🧲 Magnes (12 s):</strong> monety w promieniu ok. 190 px lecą do ptaka.</li><li><strong>🐢 Spowolnienie (8 s):</strong> cała gra zwalnia do ok. 55% prędkości, a ekran dostaje fioletową poświatę.</li><li><strong>×2 Mnożnik (15 s):</strong> wszystkie monety dają podwójne punkty.</li><li>Nowe power-upy pojawiają się od 5 punktów, każdy z szansą 3% na monetę (tarcza 5%, autopilot 4%). Ponowne zebranie odnawia czas.</li><li><strong>Ikony na ekranie:</strong> pod wynikiem widać aktywne power-upy (tarcza, autopilot, magnes, spowolnienie, ×2) z paskiem pozostałego czasu. Zastępują dawny tekst „Autopilot: 30s”.</li><li><strong>Odliczanie 3-2-1-GO!</strong> przed każdym biegiem (przetłumaczone na 5 języków). W czasie odliczania ptak stoi w miejscu.</li></ul>
+<h2>Wersja 4 – pad, Exit i trwały zapis</h2>
+<ul><li><strong>Pauza na padzie:</strong> przycisk <strong>Start/Options</strong> pauzuje grę, <strong>A</strong> wznawia, <strong>B</strong> wraca do menu. Dawny ukryty skrót „podwójne Start = +198 pkt” został usunięty (do testów służy menu admina).</li><li><strong>Exit</strong> przenosi na stronę Google (<code>https://www.google.com</code>).</li><li><strong>Trwały zapis postępu:</strong> wynik, skórki i ustawienia są zapisywane jednocześnie w <code>localStorage</code> i w pliku cookie ważnym ok. roku (przeglądarki ograniczają cookies do ok. 400 dni, a każdy zapis odnawia termin). Przy każdym uruchomieniu gra odtwarza brakującą kopię z tej, która ocalała, i prosi przeglądarkę o ochronę danych przed automatycznym usunięciem. Tekst zgody zaktualizowano we wszystkich 5 językach.</li><li>Uwaga: Chrome nie zapisuje cookies dla plików otwieranych lokalnie (<code>file://</code>). Tam działa tylko <code>localStorage</code>; podwójny zapis działa, gdy gra jest wgrana na stronę (http/https).</li></ul>
+<h2>Wersja 5 – poziom 5, boss i prawdziwe zakończenie</h2>
+<ul><li><strong>Poziom 5 „Piekło” (od 500 pkt):</strong> czerwono-czarne niebo, kamienne rury z lawą i lawowa ziemia.</li><li><strong>Boss – wielki orzeł 🦅:</strong> pojawia się co kilka sekund. Najpierw miga ostrzeżenie ⚠ na wysokości, z której nadleci, potem orzeł przelatuje przez ekran. Tarcza pochłania jedno uderzenie, a autopilot orła ignoruje.</li><li><strong>Prawdziwe zakończenie przy 700 pkt</strong> (koniec poziomu 5). Dawny żart „Czekaj na aktualizacje...” zastąpiły gratulacje, przetłumaczone na 5 języków.</li><li><strong>Nagroda:</strong> skórka <strong>Phoenix</strong> (26. skórka, odblokowywana po ukończeniu gry).</li><li>Menu admina: przycisk „Jump to next level / ending” przeskakuje też do poziomu 5 i do zakończenia.</li></ul>
+<h2>Licencja</h2>
+<p>Ten projekt jest udostępniany na licencji <strong>MIT</strong>. Pełny tekst jest w pliku <code>LICENSE.md</code>, a informacja na początku <code>inferno.html</code>. Możesz swobodnie używać, kopiować, zmieniać i rozpowszechniać grę, także komercyjnie, pod warunkiem zachowania informacji o prawach autorskich i tekstu licencji. Gra jest dostarczana bez jakiejkolwiek gwarancji.</p>
+<h2>Wersja 6 – orły wg trudności, autopilot, wydajność</h2>
+<ul><li><strong>Autopilot:</strong> po jego zakończeniu piłka ma jeszcze <strong>5 sekund</strong>, w których przelatuje przez rury i inne przeszkody (miga, a na ekranie jest ikona 👻 z paskiem czasu).</li><li><strong>Poziom łatwy:</strong> orły się nie pojawiają (także boss na poziomie 5).</li><li><strong>Poziom średni:</strong> orły nurkują <strong>z góry na dół, między rurami</strong>, a nie przez rury. Przed nurkowaniem miga ostrzeżenie ⚠. Dotyczy to też bossa.</li><li><strong>Poziom trudny:</strong> bez zmian.</li><li><strong>Stare zapisy działają dalej:</strong> nazwy kluczy i identyfikatory skórek się nie zmieniły. Gra tylko sprawdza poprawność liczb i dopisuje wersję zapisu, więc uszkodzona wartość nie zablokuje dostępu.</li><li><strong>Dopasowanie do urządzenia:</strong> gra sprawdza pamięć, rdzenie, wersję systemu i ustawienie ograniczenia ruchu, wybiera jakość grafiki (wysoka, średnia, niska), a w trakcie gry mierzy FPS i w razie potrzeby obniża jakość. Na małych ekranach (np. iPhone 4s) szczeliny w rurach są odpowiednio mniejsze. Dodano zapasowe style dla starszych przeglądarek.</li><li><strong>Ciemne skórki</strong> (Black, Shadow, Navy) mają cienki jasny obrys, żeby były widoczne na ciemnych poziomach.</li><li>Gra nazywa się teraz <strong>Inferno Ball</strong>.</li></ul>
+<h2>Wersja 7 – tempo gry, szybszy start, nagroda za ukończenie</h2>
+<ul><li><strong>+1 punkt za każdą przeleconą rurę</strong> (oprócz punktów za monety). Progi poziomów to teraz <strong>50 / 150 / 300 / 500</strong>, a zakończenie gry jest przy <strong>700 punktach</strong>. Trudność (szerokość szczelin i prędkość rur) rośnie wolniej w stosunku do punktów, więc tempo wzrostu trudności w czasie jest podobne jak wcześniej. Progi skórek zostały bez zmian, żeby nikt nie stracił odblokowanych skórek.</li><li><strong>Szybszy start:</strong> logo trwa 1,4 s, a ekran wykrywania urządzenia pojawia się tylko przy pierwszym uruchomieniu (kolejne starty: ok. 1,5 s do menu).</li><li><strong>Menu admina jest ukryte:</strong> otwiera się tylko, gdy do adresu gry dopiszesz <code>?admin=1</code> (w aplikacji na Windows: uruchom ją ze zmienną środowiskową <code>INFERNO_ADMIN=1</code>).</li><li><strong>Phoenix to nagroda za ukończenie gry.</strong> Do tego czasu w sklepie widać „Ukończ grę”. Kto miał Phoenixa już wcześniej (suma ≥ 1400 pkt), zachowuje go.</li><li><strong>Wskazówka dla nowego gracza:</strong> przy pierwszym biegu pojawia się krótki napis, jak machać skrzydłami (spacja/kliknięcie, dotyk albo A). Znika po pierwszym machnięciu i nie wraca.</li></ul>
+<h2>Wersja 8 – tłumaczenia, rekordy per trudność, poprawki</h2>
+<ul><li><strong>Więcej tłumaczeń:</strong> ekran wykrywania urządzenia, przewodnik po podłączeniu pada i ekran „utracono kontroler” w zakończeniu są teraz w 5 językach.</li><li><strong>Osobny rekord dla każdego poziomu trudności</strong> (łatwy / normalny / trudny). Dotychczasowy rekord zostaje przypisany do poziomu wybranego przy ostatniej grze. Nowe klucze zapisu: <code>flappyBest_easy</code>, <code>flappyBest_normal</code>, <code>flappyBest_hard</code>.</li><li><strong>Zmiana rozmiaru okna i obrót telefonu:</strong> pozycja ptaka jest korygowana, więc nie wypada poza planszę.</li><li><strong>Punkty zapisują się na bieżąco i zawsze się sumują:</strong> każdy zdobyty punkt trafia od razu do łącznej sumy (która odblokowuje skórki), niezależnie od tego, czy bieg skończył się przegraną, wyjściem do menu z pauzy, zamknięciem karty czy ukończeniem gry. Wcześniej punkty z biegu przerwanego przez wyjście do menu przepadały. Okienko „NOWY REKORD!” działa jak dotąd.</li><li><strong>Zapisane punkty widać w trakcie gry:</strong> pod wynikiem biegu jest wskaźnik „Suma punktów” (stare punkty plus bieżący bieg), który rośnie na bieżąco.</li><li><strong>Dokumentacja:</strong> nazwy plików i gry ujednolicono (<code>inferno.html</code>, Inferno Ball). W README.html naprawiono linki między językami i usunięto zdublowaną sekcję licencji.</li></ul>
+</section>
+<section id="en" class="language" lang="en">
+<p><strong>Language:</strong> <a href="#pl" data-goto="pl">Polski</a> · English · <a href="#zh" data-goto="zh">中文</a></p>
+<h1>Inferno Ball – update</h1>
+<p>A browser game in a single file: <code>inferno.html</code>. Just open the file in a browser, nothing to install.</p>
+<h2>What&#x27;s new</h2>
+<h3>🌍 Five interface languages</h3>
+<p>Polish, English, Russian, Chinese and Japanese.</p>
+<ul><li>The language buttons (<code>PL</code>, <code>EN</code>, <code>RU</code>, <code>中文</code>, <code>日本語</code>) are at the top of the main menu.</li><li>On first launch the game picks your browser&#x27;s language, or English if that isn&#x27;t supported.</li><li>Your language choice is remembered.</li><li>Translated: menu, difficulty levels and their descriptions, skin shop (including skin names), game over screen, pause, the data-storage notice and the secret ending text.</li><li>Only the gamepad connection messages, gamepad control tips and the admin panel remain English-only.</li></ul>
+<h3>⏸️ Pause</h3>
+<ul><li>Press <strong>Esc</strong> or <strong>P</strong>, tap the <strong>⏸</strong> button in the top-left corner, or switch browser tabs.</li><li>While paused, the music, pipe movement and the shield/autopilot timers all stop (before, they could run out during a pause).</li><li>From the pause screen you can resume or go back to the menu.</li></ul>
+<h3>🏆 &quot;NEW BEST!&quot; banner</h3>
+<p>Shown on the game over screen when you beat your best score.</p>
+<h3>🐛 Bug fixes</h3>
+<ul><li><strong>The admin menu no longer opens during a run.</strong> Before, fast mouse clicking (3 clicks within 0.6 s) could open it by accident.</li><li><strong>Saving uses <code>localStorage</code> instead of cookies.</strong> Chrome doesn&#x27;t keep cookies for locally opened files (<code>file://</code>), so progress could be lost. Old cookie saves are still read, so nothing is lost.</li><li>The data-storage consent text now matches the new way of saving.</li><li>Added fallback fonts for Chinese and Japanese characters.</li></ul>
+<h2>Controls</h2>
+<table><thead><tr><th>Action</th><th>PC</th><th>Phone</th><th>Gamepad</th></tr></thead><tbody>
+<tr><td>Flap</td><td>Space / mouse click</td><td>tap the screen</td><td>A button</td></tr>
+<tr><td>Pause</td><td>Esc / P / ⏸ button</td><td>⏸ button</td><td>–</td></tr>
+</tbody></table>
+<h2>Save keys</h2>
+<p>Data is stored in the browser&#x27;s <code>localStorage</code>:</p>
+<p><code>flappyBest_easy</code>, <code>flappyBest_normal</code>, <code>flappyBest_hard</code>, <code>flappyTotalScore</code>, <code>flappySkin</code>, <code>flappyDifficulty</code>, <code>flappyCookieConsent</code>, <code>flappyMuted</code>, <code>flappyLang</code></p>
+<p>They can be cleared with &quot;Reset saved progress&quot; in the admin menu (triple-click in the menu or a four-finger tap).</p>
+<h2>What to check after the update</h2>
+<p>The code passed a syntax check but hasn&#x27;t been tested in a browser yet. It&#x27;s worth checking:</p>
+<p class="check">☐ Each of the 5 languages in the menu, the shop and the game over screen</p>
+<p class="check">☐ Pause: Esc, P, the ⏸ button and switching tabs</p>
+<p class="check">☐ Shield and autopilot after resuming from pause</p>
+<p class="check">☐ Leaving to the menu from pause, then starting a new game</p>
+<p class="check">☐ The &quot;NEW BEST!&quot; banner</p>
+<p class="check">☐ Score and skin saved after refreshing the page</p>
+<p class="check">☐ Fast clicking during a run (the admin menu should not open)</p>
+<p class="check">☐ A separate best score for each difficulty (change it in the menu and play)</p>
+<p class="check">☐ Rotating the phone or resizing the window during a run</p>
+<h2>Known gaps and plans</h2>
+<ul><li>Translating the gamepad connection messages and control tips</li><li>The &quot;Exit&quot; button still doesn&#x27;t close the tab (browsers block <code>window.close()</code>)</li></ul>
+<h2>Version 2 – levels and new skins</h2>
+<h3>🎚️ 5 levels (based on your score in a single run)</h3>
+<table><thead><tr><th>Level</th><th>From points</th><th>Theme</th></tr></thead><tbody>
+<tr><td>1</td><td>0</td><td>Day – blue sky, green pipes</td></tr>
+<tr><td>2</td><td>50</td><td>Sunset – orange sky, sandy ground, copper pipes</td></tr>
+<tr><td>3</td><td>150</td><td>Night – stars, moon, teal pipes</td></tr>
+<tr><td>4</td><td>300</td><td>Cosmos – purple nebula, planet, neon pipes</td></tr>
+<tr><td>5</td><td>500</td><td>Inferno – lava and the eagle boss; the game ends at 700 pts</td></tr>
+</tbody></table>
+<p>When you reach a new level, a &quot;LEVEL N – name&quot; banner appears (translated into all 5 languages) and the graphics change right away. After a run ends, the menu goes back to the level 1 theme.</p>
+<h3>🎨 New skins (25 in total)</h3>
+<p>11 new ones were added: Lime (130 pts), Teal (150), <strong>Shadow – the black ball (167)</strong>, Sunset (200), Crimson (250), Navy (300), Mint (400), Lava (500), Bronze (650), Emerald (800) and Galaxy (1100). Skins unlock based on your total points across all runs.</p>
+<h3>🛠️ Fixes</h3>
+<ul><li>A missing comma after the Diamond skin caused a syntax error, so the added skin couldn&#x27;t load. Fixed.</li><li>The second skin had the same <code>id: &#x27;black&#x27;</code> as the first one, so picking one selected both. It now has its own <code>id: &#x27;shadow&#x27;</code>.</li><li>The skin shop now scrolls when there are more skins than fit on the screen.</li><li>Admin menu: a &quot;Jump to next level / ending&quot; button for quickly testing levels.</li></ul>
+<h2>Version 3 – power-ups, countdown and HUD</h2>
+<ul><li><strong>🧲 Magnet (12 s):</strong> coins within about 190 px fly to the bird.</li><li><strong>🐢 Slow motion (8 s):</strong> the whole game slows to about 55% speed, and the screen gets a purple glow.</li><li><strong>×2 Multiplier (15 s):</strong> every coin gives double points.</li><li>The new power-ups appear from 5 points on, each with a 3% chance per coin (shield 5%, autopilot 4%). Collecting one again refreshes its time.</li><li><strong>On-screen icons:</strong> active power-ups (shield, autopilot, magnet, slow motion, ×2) are shown under the score with a bar for the time left. They replace the old &quot;Autopilot: 30s&quot; text.</li><li><strong>3-2-1-GO! countdown</strong> before every run (translated into 5 languages). The bird stays still during the countdown.</li></ul>
+<h2>Version 4 – gamepad, Exit and durable saving</h2>
+<ul><li><strong>Pause on the gamepad:</strong> the <strong>Start/Options</strong> button pauses, <strong>A</strong> resumes, <strong>B</strong> goes back to the menu. The old hidden &quot;double Start = +198 pts&quot; shortcut is gone (use the admin menu for testing).</li><li><strong>Exit</strong> now takes you to Google (<code>https://www.google.com</code>).</li><li><strong>Durable progress saving:</strong> your score, skins and settings are saved in both <code>localStorage</code> and a cookie that lasts about a year (browsers cap cookies at about 400 days, and every save renews it). On every launch the game restores a missing copy from the one that survived, and asks the browser to protect the data from automatic cleanup. The consent text was updated in all 5 languages.</li><li>Note: Chrome doesn&#x27;t store cookies for locally opened files (<code>file://</code>). There only <code>localStorage</code> works; the double save works once the game is hosted on a website (http/https).</li></ul>
+<h2>Version 5 – level 5, boss and the real ending</h2>
+<ul><li><strong>Level 5 &quot;Inferno&quot; (from 500 pts):</strong> red-black sky, stone pipes with lava and a lava floor.</li><li><strong>Boss – the giant eagle 🦅:</strong> appears every few seconds. First a ⚠ warning blinks at the height it will fly in from, then the eagle sweeps across the screen. The shield absorbs one hit, and autopilot ignores the eagle.</li><li><strong>The real ending at 700 pts</strong> (the end of level 5). The old &quot;Wait for updates...&quot; joke was replaced with a congratulations message, translated into 5 languages.</li><li><strong>Reward:</strong> the <strong>Phoenix</strong> skin (skin number 26, unlocked by finishing the game).</li><li>Admin menu: the &quot;Jump to next level / ending&quot; button also jumps to level 5 and to the ending.</li></ul>
+<h2>License</h2>
+<p>This project is released under the <strong>MIT License</strong>. The full text is in <code>LICENSE.md</code>, and a notice is at the top of <code>inferno.html</code>. You are free to use, copy, modify and distribute the game, including commercially, as long as you keep the copyright notice and the license text. The game comes with no warranty of any kind.</p>
+<h2>Version 6 – eagles by difficulty, autopilot, performance</h2>
+<ul><li><strong>Autopilot:</strong> when it ends, the ball gets <strong>5 more seconds</strong> to pass through pipes and other obstacles (it blinks, and a 👻 icon with a time bar is shown).</li><li><strong>Easy:</strong> no eagles appear (including the level 5 boss).</li><li><strong>Normal:</strong> eagles dive <strong>from top to bottom, between the pipes</strong>, not through them. A ⚠ warning blinks before each dive. This includes the boss.</li><li><strong>Hard:</strong> unchanged.</li><li><strong>Old saves keep working:</strong> key names and skin ids did not change. The game only validates the numbers and adds a save version, so a damaged value can never lock anyone out.</li><li><strong>Device adaptation:</strong> the game checks memory, CPU cores, OS version and the reduced-motion setting, picks a graphics quality (high, medium, low), and measures FPS while playing, lowering the quality if needed. On small screens (e.g. iPhone 4s) the pipe gaps are scaled down accordingly. Fallback styles were added for older browsers.</li><li><strong>Dark skins</strong> (Black, Shadow, Navy) get a thin light outline so they stay visible on the dark levels.</li><li>The game is now called <strong>Inferno Ball</strong>.</li></ul>
+<h2>Version 7 – pacing, faster start, a reward for finishing</h2>
+<ul><li><strong>+1 point for every pipe passed</strong> (on top of coin points). Level thresholds are now <strong>50 / 150 / 300 / 500</strong>, and the game ends at <strong>700 points</strong>. Difficulty (gap width and pipe speed) now ramps more slowly per point, so it grows over time at about the same pace as before. Skin thresholds are unchanged so nobody loses unlocked skins.</li><li><strong>Faster start:</strong> the logo lasts 1.4 s and the device-detection screen only shows on the very first launch (later launches reach the menu in about 1.5 s).</li><li><strong>The admin menu is hidden:</strong> it only opens when you add <code>?admin=1</code> to the game&#x27;s address (in the Windows app: start it with the environment variable <code>INFERNO_ADMIN=1</code>).</li><li><strong>Phoenix is the reward for finishing the game.</strong> Until then the shop shows &quot;Finish the game&quot;. Anyone who already had Phoenix before (total ≥ 1400 pts) keeps it.</li><li><strong>First-run hint:</strong> on the first run a short message explains how to flap (Space/click, touch or A). It disappears after the first flap and never returns.</li></ul>
+<h2>Version 8 – translations, per-difficulty records, fixes</h2>
+<ul><li><strong>More translations:</strong> the device-detection screen, the gamepad onboarding guide and the &quot;controller lost&quot; screen in the ending are now in 5 languages.</li><li><strong>A separate best score for each difficulty</strong> (easy / normal / hard). The old single record is assigned to the difficulty that was selected the last time you played. New save keys: <code>flappyBest_easy</code>, <code>flappyBest_normal</code>, <code>flappyBest_hard</code>.</li><li><strong>Window resize and phone rotation:</strong> the bird&#x27;s position is corrected, so it no longer ends up outside the playfield.</li><li><strong>Points are saved as you earn them and always add up:</strong> every point goes into the saved total (which unlocks skins) right away, whether the run ends in a crash, by quitting to the menu from pause, by closing the tab, or by finishing the game. Before, points from a run abandoned via the menu were lost. The &quot;NEW BEST!&quot; banner works as before.</li><li><strong>Saved points are visible during play:</strong> under the run score there is a &quot;Total points&quot; indicator (old points plus the current run) that grows as you play.</li><li><strong>Documentation:</strong> file and game names were unified (<code>inferno.html</code>, Inferno Ball). In README.html the links between languages were fixed and the duplicated license section was removed.</li></ul>
+</section>
+<section id="zh" class="language" lang="zh-CN">
+
+<h1>Inferno Ball – 更新说明</h1>
+<p>这是一款单文件浏览器游戏：<code>inferno.html</code>。只需在浏览器中打开文件，无需安装任何内容。</p>
+<h2>更新内容</h2>
+<h3>🌍 五种界面语言</h3>
+<p>波兰语、英语、俄语、中文和日语。</p>
+<ul>
+<li>主菜单顶部有语言按钮（PL、EN、RU、中文、日本語）。</li>
+<li>首次启动时，游戏会根据浏览器语言自动选择；如果不支持，则使用英语。</li>
+<li>语言选择会被保存。</li>
+<li>已翻译：菜单、难度等级及说明、皮肤商店（包括皮肤名称）、游戏结束画面、暂停界面、数据存储提示和隐藏结局文本。</li>
+<li>仅手柄连接提示、手柄操作提示和管理员面板目前仍为英语。</li>
+</ul>
+<h3>⏸️ 暂停</h3>
+<ul>
+<li>按 <strong>Esc</strong> 或 <strong>P</strong>，点击左上角的 <strong>⏸</strong> 按钮，或切换浏览器标签页即可暂停。</li>
+<li>暂停时，音乐、管道移动以及护盾和自动驾驶计时器都会停止（此前它们可能在暂停期间耗尽）。</li>
+<li>暂停画面中可以继续游戏或返回菜单。</li>
+</ul>
+<h3>🏆 “NEW BEST!” 横幅</h3>
+<p>当你打破个人最高分时，游戏结束画面会显示该横幅。</p>
+<h3>🐛 错误修复</h3>
+<ul>
+<li><strong>游戏进行时不再意外打开管理员菜单。</strong>此前，快速点击鼠标（0.6 秒内点击 3 次）可能误触打开菜单。</li>
+<li><strong>存档改用 <code>localStorage</code>，而不是 Cookie。</strong>Chrome 不会为本地打开的文件（<code>file://</code>）保存 Cookie，因此游戏进度可能丢失。旧的 Cookie 存档仍会读取，不会丢失已有进度。</li>
+<li>数据存储同意提示已根据新的保存方式更新。</li>
+<li>为中文和日文字符添加了备用字体。</li>
+</ul>
+<h2>操作方式</h2>
+<table><thead><tr><th>操作</th><th>电脑</th><th>手机</th><th>手柄</th></tr></thead><tbody>
+<tr><td>拍动翅膀</td><td>空格键 / 鼠标点击</td><td>点击屏幕</td><td>A 键</td></tr>
+<tr><td>暂停</td><td>Esc / P / ⏸ 按钮</td><td>⏸ 按钮</td><td>–</td></tr></tbody></table>
+<h2>存档键</h2>
+<p>数据保存在浏览器的 <code>localStorage</code> 中：</p>
+<p><code>flappyBest_easy</code>、<code>flappyBest_normal</code>、<code>flappyBest_hard</code>、<code>flappyTotalScore</code>、<code>flappySkin</code>、<code>flappyDifficulty</code>、<code>flappyCookieConsent</code>、<code>flappyMuted</code>、<code>flappyLang</code></p>
+<p>可以通过管理员菜单中的“Reset saved progress”重置（在菜单中连续点击三次，或用四根手指点击）。</p>
+<h2>更新后建议检查的内容</h2>
+<p>代码已通过语法检查，但尚未在浏览器中测试。建议检查：</p>
+<ul>
+<li>菜单、商店和游戏结束画面中的五种语言</li>
+<li>暂停功能：Esc、P、⏸ 按钮以及切换标签页</li>
+<li>从暂停状态恢复后，护盾和自动驾驶是否正常</li>
+<li>从暂停界面返回菜单，再开始新游戏</li>
+<li>“NEW BEST!” 横幅</li>
+<li>刷新页面后，分数和皮肤是否仍被保存</li>
+<li>游戏过程中快速点击时，管理员菜单不应打开</li>
+<li>每个难度单独记录最高分（在菜单中切换难度后游玩）</li>
+<li>游戏中旋转手机或调整窗口大小</li>
+</ul>
+<h2>已知问题与计划</h2>
+<ul>
+<li>翻译手柄连接提示和操作提示</li>
+<li>“Exit”按钮仍无法关闭标签页（浏览器会阻止 <code>window.close()</code>）</li>
+</ul>
+<h2>版本 2 – 关卡与新皮肤</h2>
+<h3>🎚️ 5 个关卡（根据单次游戏得分决定）</h3>
+<table><thead><tr><th>关卡</th><th>起始分数</th><th>主题</th></tr></thead><tbody>
+<tr><td>1</td><td>0</td><td>白天 – 蓝天、绿色管道</td></tr>
+<tr><td>2</td><td>50</td><td>日落 – 橙色天空、沙色地面、铜色管道</td></tr>
+<tr><td>3</td><td>150</td><td>夜晚 – 星星、月亮、青绿色管道</td></tr>
+<tr><td>4</td><td>300</td><td>宇宙 – 紫色星云、行星、霓虹管道</td></tr>
+<tr><td>5</td><td>500</td><td>炼狱 – 熔岩和鹰形 Boss；达到 700 分时游戏结束</td></tr>
+</tbody></table>
+<p>进入新关卡时会显示“LEVEL N – 名称”横幅（支持五种语言），画面主题会立即改变。每局结束后，菜单会恢复为第 1 关的主题。</p>
+<h3>🎨 新皮肤（总计 25 款）</h3>
+<p>新增 11 款：Lime（130 分）、Teal（150）、<strong>Shadow – 黑色球体（167）</strong>、Sunset（200）、Crimson（250）、Navy（300）、Mint（400）、Lava（500）、Bronze（650）、Emerald（800）和 Galaxy（1100）。皮肤根据所有游戏累计总分解锁。</p>
+<h3>🛠️ 修复</h3>
+<ul>
+<li>Diamond 皮肤后缺少逗号导致语法错误，新增皮肤无法加载；现已修复。</li>
+<li>第二款皮肤此前与第一款使用相同的 <code>id: 'black'</code>，导致选择其中一款时两款都会被选中。现在使用独立 ID：<code>shadow</code>。</li>
+<li>皮肤数量超出屏幕可显示范围时，商店现在可以滚动。</li>
+<li>管理员菜单新增“Jump to next level / ending”按钮，方便快速测试关卡。</li>
+</ul>
+<h2>版本 3 – 强化道具、倒计时与 HUD</h2>
+<ul>
+<li><strong>🧲 磁铁（12 秒）：</strong>约 190 像素范围内的金币会飞向小鸟。</li>
+<li><strong>🐢 慢动作（8 秒）：</strong>整个游戏速度降至约 55%，屏幕会出现紫色光效。</li>
+<li><strong>×2 倍分（15 秒）：</strong>每枚金币提供双倍分数。</li>
+<li>从 5 分开始出现新强化道具：每枚金币触发新道具的概率为 3%（护盾 5%，自动驾驶 4%）。再次拾取会刷新持续时间。</li>
+<li><strong>屏幕图标：</strong>分数下方会显示当前生效的强化道具（护盾、自动驾驶、磁铁、慢动作、×2）及剩余时间条，取代旧的“Autopilot: 30s”文字。</li>
+<li><strong>3-2-1-GO! 倒计时：</strong>每局开始前显示，支持五种语言；倒计时期间小鸟保持静止。</li>
+</ul>
+<h2>版本 4 – 手柄、退出与持久化存档</h2>
+<ul>
+<li><strong>手柄暂停：</strong><strong>Start/Options</strong> 暂停，<strong>A</strong> 继续，<strong>B</strong> 返回菜单。旧的隐藏快捷操作“双击 Start = +198 分”已移除（测试请使用管理员菜单）。</li>
+<li><strong>Exit</strong> 现在会打开 Google（<code>https://www.google.com</code>）。</li>
+<li><strong>持久化进度保存：</strong>分数、皮肤和设置同时保存到 <code>localStorage</code> 和有效期约一年的 Cookie（浏览器将 Cookie 有效期限制在约 400 天，每次保存都会续期）。每次启动时，游戏会用仍然存在的副本恢复缺失的数据副本，并请求浏览器保护数据，避免自动清理。五种语言的同意提示均已更新。</li>
+<li>注意：Chrome 不会为本地打开的文件（<code>file://</code>）保存 Cookie。此时只有 <code>localStorage</code> 有效；游戏托管在网站（http/https）上时，双重保存才会生效。</li>
+</ul>
+<h2>版本 5 – 第 5 关、Boss 与真正的结局</h2>
+<ul>
+<li><strong>第 5 关“炼狱”（从 500 分开始）：</strong>红黑色天空、带熔岩的石质管道和熔岩地面。</li>
+<li><strong>Boss – 巨型鹰 🦅：</strong>每隔几秒出现一次。首先会在其飞入高度闪烁 ⚠ 警告，然后鹰会横扫屏幕。护盾可抵挡一次撞击，自动驾驶会忽略鹰。</li>
+<li><strong>700 分时迎来真正结局</strong>（第 5 关结束）。原来的“Wait for updates...”玩笑改为祝贺信息，并翻译成五种语言。</li>
+<li><strong>奖励：</strong><strong>Phoenix</strong> 皮肤（第 26 款，通关后解锁）。</li>
+<li>管理员菜单中的“Jump to next level / ending”按钮也可以直接跳到第 5 关和结局。</li>
+</ul>
+<h2>许可证</h2>
+<p>本项目采用 <strong>MIT 许可证</strong>。完整文本位于 <code>LICENSE.md</code>，<code>inferno.html</code> 文件顶部也有相关声明。只要保留版权声明和许可证文本，即可自由使用、复制、修改和分发本游戏，包括商业用途。本游戏按“现状”提供，不附带任何形式的保证。</p>
+<h2>版本 6 – 按难度调整鹰、自动驾驶与性能</h2>
+<ul>
+<li><strong>自动驾驶：</strong>结束后，小球还会获得<strong>额外 5 秒</strong>，可以穿过管道和其他障碍物（小球会闪烁，屏幕显示带时间条的 👻 图标）。</li>
+<li><strong>简单：</strong>不会出现鹰（包括第 5 关的 Boss）。</li>
+<li><strong>普通：</strong>鹰会<strong>从上向下俯冲，穿过管道之间的空隙</strong>，而不是穿过管道。每次俯冲前都会闪烁 ⚠ 警告，Boss 也遵循此规则。</li>
+<li><strong>困难：</strong>保持不变。</li>
+<li><strong>旧存档仍然有效：</strong>存档键名称和皮肤 ID 均未改变。游戏只会验证数值并添加存档版本，因此损坏的数值不会导致玩家无法进入游戏。</li>
+<li><strong>设备适配：</strong>游戏会检查内存、CPU 核心数、操作系统版本和减少动态效果设置，选择图像质量（高、中、低），并在游戏过程中测量 FPS，必要时降低画质。在小屏幕设备（例如 iPhone 4s）上，管道间隙会相应缩小。还为旧版浏览器添加了备用样式。</li>
+<li><strong>深色皮肤</strong>（Black、Shadow、Navy）增加了细浅色描边，使其在深色关卡中依然清晰可见。</li>
+<li>游戏现名为 <strong>Inferno Ball</strong>。</li>
+</ul>
+<h2>版本 7 – 游戏节奏、更快启动与通关奖励</h2>
+<ul>
+<li><strong>每通过一根管道 +1 分</strong>（金币分数之外）。关卡门槛现在为 <strong>50 / 150 / 300 / 500</strong> 分，游戏在 <strong>700 分</strong>结束。难度（间隙宽度和管道速度）随分数增长得更慢，因此随时间增加的节奏大致与以前相同。皮肤解锁门槛保持不变，玩家不会失去已解锁的皮肤。</li>
+<li><strong>启动更快：</strong>Logo 显示 1.4 秒；设备检测画面只在首次启动时出现（之后约 1.5 秒即可进入菜单）。</li>
+<li><strong>管理员菜单默认隐藏：</strong>只有在游戏地址后添加 <code>?admin=1</code> 才会打开（Windows 应用中，使用环境变量 <code>INFERNO_ADMIN=1</code> 启动）。</li>
+<li><strong>Phoenix 是通关奖励。</strong>通关前，商店会显示“Finish the game”。此前已拥有 Phoenix 的玩家（累计分数 ≥ 1400）仍会保留它。</li>
+<li><strong>新玩家提示：</strong>首次游戏时会显示简短操作说明（空格键/点击、触摸或 A 键）。首次拍动翅膀后提示消失，之后不再出现。</li>
+</ul>
+
+<h2>版本 8 – 翻译、按难度记录最高分、修复</h2>
+<ul>
+<li><strong>更多翻译：</strong>设备检测画面、手柄连接引导和结局中的“手柄丢失”画面现已支持 5 种语言。</li>
+<li><strong>每个难度单独记录最高分</strong>（简单 / 普通 / 困难）。原来的单一记录会归入你上次游玩时选择的难度。新的存档键：<code>flappyBest_easy</code>、<code>flappyBest_normal</code>、<code>flappyBest_hard</code>。</li>
+<li><strong>窗口大小变化和手机旋转：</strong>会自动校正小鸟的位置，不再跑出游戏区域。</li>
+<li><strong>得分实时保存并始终累计：</strong>每得一分都会立即计入累计总分（用于解锁皮肤），无论本局是失败、从暂停界面退出到菜单、关闭标签页还是通关。以前通过菜单中途退出的那一局，得分会丢失。“新纪录！”横幅的行为不变。</li>
+<li><strong>游戏中可看到已保存的分数：</strong>本局得分下方显示“总分”（以前的分数加上本局得分），并随游戏实时增加。</li>
+<li><strong>文档：</strong>统一了文件名和游戏名称（<code>inferno.html</code>、Inferno Ball）。README.html 中修复了语言之间的链接，并删除了重复的许可证部分。</li>
+</ul>
+</section>
+</main>
+<footer>Inferno Ball · README wielojęzyczne</footer>
+<script>
+const buttons=[...document.querySelectorAll('nav button')];
+function setLanguage(lang){
+ document.querySelectorAll('.language').forEach(section=>section.classList.toggle('active',section.id===lang));
+ buttons.forEach(button=>button.setAttribute('aria-selected',String(button.dataset.lang===lang)));
+ document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+ try{localStorage.setItem('infernoReadmeLanguage',lang)}catch(e){}
+}
+buttons.forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
+let initial='pl';try{const saved=localStorage.getItem('infernoReadmeLanguage');if(['pl','en','zh'].includes(saved))initial=saved;}catch(e){}
+document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setLanguage(a.dataset.goto);window.scrollTo(0,0)}));
+setLanguage(initial);
+</script>
+</body></html>
